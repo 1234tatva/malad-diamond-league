@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#009270" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Malad Diamond League — Live Cricket Scorecard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23009270'/><circle cx='50' cy='50' r='28' fill='%23fff'/><path d='M30 34 Q50 50 70 66 M30 66 Q50 50 70 34' stroke='%23009270' stroke-width='4' stroke-dasharray='5 4' fill='none'/></svg>" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Brand Bar (Cricbuzz-inspired Emerald Green) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brandHome" title="Go to Matches">
+          <svg class="brand-icon" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="#ffffff" />
+            <path d="M9 11 Q18 18 27 25" stroke="#009270" stroke-width="2.2" stroke-dasharray="2.5 2.5" fill="none" stroke-linecap="round"/>
+            <path d="M27 11 Q18 18 9 25" stroke="#009270" stroke-width="2.2" stroke-dasharray="2.5 2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">cric<strong>live</strong></span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="sync-pill" id="syncBadge" title="Live update status">
+            <span class="sync-dot"></span>
+            <span id="syncText">LIVE SYNC</span>
+          </span>
+
+          <button class="auth-btn icon-btn" id="fullscreenBtn" type="button" title="Toggle Full Screen" aria-label="Toggle Full Screen">
+            <span id="fullscreenIcon" aria-hidden="true">⛶</span>
+            <span id="fullscreenLabel" class="hide-xs">Full Screen</span>
+          </button>
+
+          <button class="auth-btn" id="authBtn" type="button">
+            <span id="authBtnLabel">Log In</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tournament Title Banner + Series Switcher -->
+      <div class="tournament-banner">
+        <div class="banner-inner">
+          <div class="banner-title-row">
+            <h1 class="tournament-title" id="tournamentName">Malad Diamond League</h1>
+            <span class="live-counter-chip hidden" id="liveCounterChip">
+              <span class="pulse-dot"></span>
+              <span id="liveCounterText">2 Live</span>
+            </span>
+            <div class="series-switcher-wrap">
+              <select class="series-select" id="tournamentSwitcher" aria-label="Select Tournament / Series"></select>
+              <button class="series-mini-btn" id="copySeriesLinkBtn" type="button" title="Copy direct link to this tournament">🔗 Share</button>
+              <button class="series-mini-btn hidden" id="newSeriesQuickBtn" type="button" title="Create New Tournament">+ New</button>
+            </div>
+          </div>
+          <p class="tournament-subtitle" id="tournamentMeta">10 Teams · 100 Players · Group A &amp; Group B</p>
+        </div>
+      </div>
+
+      <!-- Main Agendas Nav Bar (+ Series & Admin when logged in) -->
+      <nav class="main-nav" aria-label="Main sections">
+        <div class="nav-inner">
+          <button class="nav-tab active" data-tab="matches" type="button">Matches</button>
+          <button class="nav-tab" data-tab="scorecard" type="button">Scorecard</button>
+          <button class="nav-tab" data-tab="leaderboard" type="button">Leaderboard</button>
+          <button class="nav-tab" data-tab="points" type="button">Points Table</button>
+          <button class="nav-tab" data-tab="series" type="button">Series</button>
+          <button class="nav-tab nav-tab-admin hidden" data-tab="admin" id="adminNavTab" type="button">Admin Panel</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="main-container">
+      <!-- MATCHES VIEW -->
+      <section class="tab-panel active" id="panel-matches" aria-label="Matches">
+        <div id="matchesView"></div>
+      </section>
+
+      <!-- SCORECARD VIEW -->
+      <section class="tab-panel" id="panel-scorecard" aria-label="Scorecard">
+        <div id="scorecardView"></div>
+      </section>
+
+      <!-- LEADERBOARD VIEW -->
+      <section class="tab-panel" id="panel-leaderboard" aria-label="Leaderboard">
+        <div id="leaderboardView"></div>
+      </section>
+
+      <!-- POINTS TABLE VIEW -->
+      <section class="tab-panel" id="panel-points" aria-label="Points Table">
+        <div id="pointsView"></div>
+      </section>
+
+      <!-- SERIES / TOURNAMENT PAGE VIEW -->
+      <section class="tab-panel" id="panel-series" aria-label="Series">
+        <div id="seriesView"></div>
+      </section>
+
+      <!-- AUTHORISED ADMIN / LIVE SCORER VIEW -->
+      <section class="tab-panel" id="panel-admin" aria-label="Admin Panel">
+        <div id="adminView"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <span>CricLive Tournament Manager · Real-time Ball-by-Ball Scoring</span>
+        <span id="footerModeText">Viewer Mode · Read-only live updates</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar (Mobile Phones <= 700px) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile navigation">
+    <button class="mob-nav-tab active" data-tab="matches" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 7.5 Q12 12 16.5 16.5 M16.5 7.5 Q12 12 7.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2" fill="none"/></svg>
+      <span>Matches</span>
+    </button>
+    <button class="mob-nav-tab" data-tab="scorecard" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Scorecard</span>
+    </button>
+    <button class="mob-nav-tab" data-tab="leaderboard" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V11M12 20V4M18 20v-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Leaders</span>
+    </button>
+    <button class="mob-nav-tab" data-tab="points" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M9 10v10" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Points</span>
+    </button>
+    <button class="mob-nav-tab" data-tab="series" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v4a6 6 0 0 1-12 0V4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 6H4a2 2 0 0 0 0 4h2M18 6h2a2 2 0 0 1 0 4h-2M12 14v5M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Series</span>
+    </button>
+    <button class="mob-nav-tab hidden" data-tab="admin" id="mobAdminNavTab" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- Modal Root -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modalCard" class="modal-card"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
